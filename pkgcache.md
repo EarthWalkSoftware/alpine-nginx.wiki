@@ -70,8 +70,6 @@ Checking the docker run schedule should show a running **alpine-nginx** named _p
 
 The newly created _pkgcache_ docker volume is mounted on the html directory in _nginx_, at _/usr/share/nginx/html_, allowing information stored in **/pkgcache** to be served instead of whatever is in the default html directory.  
 
-The server can only be accessed on the _pkgnet_ network, isolating the internal traffic from the external **LAN** connections.  
-
 #### Create a _pkgcache_ client ####  
 Now, create an **alpine-micro** container with access to _pkgcache_ and the internet via _wget_ or _curl_:  
 
@@ -82,7 +80,7 @@ Now, create an **alpine-micro** container with access to _pkgcache_ and the inte
                -it \
            alpine-micro:3.7 /bin/ash  
 
-When the **#** prompt appears, you are connected to _pkgcache_ (the name given to **alpine-micro**) as root and should be able to access the _pkgcache_ volume:  
+When the **#** prompt appears, you are connected to _pkgnginx_ (the name given to **alpine-micro**) as root and should be able to access the _pkgcache_ volume:  
 
     ls /pkgcache  
 
@@ -101,7 +99,7 @@ One of the reasons for using _alpine-micro_ for a client is that it already has 
 
     wget http://pkgnginx/boot.sh  
 
-The requested boot.sh file should now be in the current (/root) directory.  
+The requested _boot.sh_ file should now be in the current (/root) directory.  
 
 ----  
 
@@ -117,7 +115,7 @@ In the **released docker image source**, the object will download directly from 
 
 ----  
 
-### A sample plug-in ###  
+#### A sample plug-in ####  
 
 For the released Docker source, LibreOffice 5.4.4-2 for Debian 9 is available from the LibreOffice download site:  
 
