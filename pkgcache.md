@@ -31,9 +31,12 @@ and viewed with
 
 ----  
 
-#### Simple, so far. ####  
+### Simple, so far. ###  
 Now it gets easier.  
 
+----
+
+### Get the docker images ###
 Pull down the **earthwalksoftware/alpine-nginx** image from docker and re-tag it for a smaller name:  
 
     docker pull earthwalksoftware/alpine-nginx:latest
@@ -46,102 +49,118 @@ Also, pull down the **nimmis/alpine-micro:3.7** image from docker and re-tag:
     docker tag nimmis/alpine-micro:3.7 alpine-micro:3.7
     docker rmi nimmis/alpine-micro:3.7  
 
-Now that the images are loaded, they can be turned into the containers that are required.  First, start the ngnix server:
+----
 
-docker run -d \
-                  -p 80:80 \
-                  --restart unless-stopped \
-                  --mount source=pkgcache,target=/usr/share/nginx/html \
-                  --network=pkgnet \
-                  --name=pkgnginx \
-             alpine-nginx
+### Create containers from the images ###  
+Now that the images are loaded, they can be turned into the containers that are required.  
 
-Checking the docker run schedule should a running alpine-nginx named pkgnginx
+#### Create _pkgnginx_ ####  
 
-docker ps -a	
+    docker run -d \
+               -p 80:80 \
+               --restart unless-stopped \
+               --mount source=pkgcache,target=/usr/share/nginx/html \
+               --network=pkgnet \
+               --name=pkgnginx \
+           alpine-nginx  
 
-Here, the newly created pkgcache docker volume is mounted on the html directory referenced to nginx, at /usr/share/nginx/html,  allowing information stored in /pkgcache to be served instead of whatever is in the default html directory.
+Checking the docker run schedule should show a running **alpine-nginx** named _pkgnginx_  
 
-The server can only be accessed on the pkgnet network, isolating the internal traffic from the external LAN connections.
+    docker ps -a  
 
-Now, create an alpine-micro container with access to pkgcache and the internet via wget or curl (or nc):
+The newly created _pkgcache_ docker volume is mounted on the html directory in _nginx_, at _/usr/share/nginx/html_, allowing information stored in **/pkgcache** to be served instead of whatever is in the default html directory.  
 
-docker run --name=pkgcache --rm --mount source=pkgcache,target=/pkgcache  --network=pkgnet -it alpine-micro:3.7 /bin/ash
+The server can only be accessed on the _pkgnet_ network, isolating the internal traffic from the external **LAN** connections.  
 
-When the # prompt appears, you are connected to pkgcache (the name given to alpine-micro) as root and should be able to access the pkgcache volume:
+#### Create a _pkgcache_ client ####  
+Now, create an **alpine-micro** container with access to _pkgcache_ and the internet via _wget_ or _curl_:  
 
-ls /pkgcache
+    docker run --name=pkgcache --rm --mount source=pkgcache,target=/pkgcache  --network=pkgnet -it alpine-micro:3.7 /bin/ash  
 
-Of course, at this time the cache is empty.  So, let’s copy something to it to look at.
+When the **#** prompt appears, you are connected to _pkgcache_ (the name given to **alpine-micro**) as root and should be able to access the _pkgcache_ volume:  
 
-cp /boot.sh /pkgcache
+    ls /pkgcache  
 
-Now, listing should show the file in the pkgcache volume.
+Since this is the first access to the _pkgcache_, the cache should show 2 html files, originally in the _pkgnginx_ html directory.  
 
-One of the reasons for using alpine-micro for a client is that it already has wget, curl and nc installed.  So, we’ll attempt to download boot.sh to the root (current) directory from pkgnginx:
+____  
 
-wget http://pkgnginx/boot.sh
+### Test the connection ###  
+Copy a file to the _pkgcache_.  
 
-The requested boot.sh file should now be in the current (/root) directory.
+    cp /boot.sh /pkgcache  
 
-Now, for a more real-to-life example.
+Now, listing should show the file in the _pkgcache_ volume.  
 
-We are all developing docker images for use on any linux host running docker (I hope), which means that the images need to be built and tested on multiple Linux operating systems (currently Alpine, CentOS, Debian, Fedora, Linux Mint, L/X/Ubuntu), and possibly on multiple releases of each.  Obviously, downloading once to the pkgcache, and then downloading from the local pkgnginx server is the better way to proceed.
+One of the reasons for using _alpine-micro_ for a client is that it already has _wget_ and _curl_ installed.  So, we’ll attempt to download _boot.sh_ to the root (current) directory from _pkgnginx_:  
 
-So, basically, we need to create a pkgcache “plug-in” to use in the build of each container on a docker host.  Because of the small foot-print (pkgnginx = 17.2 MB, alpine–micro:3.7 = 8MB), pkgcache provides an easy to setup and use solution.
+    wget http://pkgnginx/boot.sh  
 
-For development, the object will be downloaded once to pkgcache, then build by downloading from the local pkgnginx in the docker build.
+The requested boot.sh file should now be in the current (/root) directory.  
 
-The released docker image source will download directly from the object source during the build.
+----  
 
-A sample plug-in
+### A real-life example. ###  
 
-For the released Docker source, LibreOffice 5.4.4-2 for Debian 9 is available from the LibreOffice download site:
+When developing Docker images for external consumption, they should be tested for compatibility with docker images for use on any Linux host running Docker, unless otherwise spefified.  This means that the images need to be built and tested on multiple Linux operating systems (currently _Alpine Linux_, _CentOS_, _Debian_, _Fedora_, _Linux Mint_, _L/X/Ubuntu_), and possibly on multiple releases of each.  Obviously, downloading once to the _pkgcache_, and then downloading from the local _pkgnginx_ server is the better way to proceed.  
 
-http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz
+So, basically, we need to create a _pkgcache_ **plug-in** to use in the build of each container on a docker host.  Because of the small foot-print (_pkgnginx_ = 17.2 MB, _alpine–micro:3.7_ = 8MB), _pkgcache_ provides an easy to setup and use solution.  
 
-which resolves to the following fields:
+For **development**, the object will be downloaded once to _pkgcache_, then build by downloading from the local _pkgnginx_ in the docker build.  
 
-HOST: http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/
-PKG:  LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz
-DIR:  LibreOffice_5.4.4.2_Linux_x86-64_deb 
-DIR can be determined at the LibreOffice download site or from inspecting the tarfile (tar -t): it occurs between 'libreoffice' and 'DEBS' in the installation directory path.
+In the **released docker image source**, the object will download directly from the original source site _during_ the build.  
 
-For the development Docker source, LibreOffice 5.4.4-2 for Debian 9 is available from the pkgnginx download site:
- 
-http://pkgnginx/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gzWe break this url down into the following pieces:
+----  
 
-which resolves to the following fields:
+### A sample plug-in ###  
 
-HOST: http://pkgnginx
-PKG:  (same as above)
-DIR:  (same as above)
+For the released Docker source, LibreOffice 5.4.4-2 for Debian 9 is available from the LibreOffice download site:  
 
-This is a segment of the source Dockerfile script:
+http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
 
-ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
-#ENV OHOST=http://pkgnginx
+which resolves to the following fields:  
 
-ENV OPKG=LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz
-ENV ODIR=LibreOffice_5.4.4.2_Linux_x86-64_deb
+    HOST: http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/
+    PKG:  LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz
+    DIR:  LibreOffice_5.4.4.2_Linux_x86-64_deb  
 
-ENV OURL=${OHOST}/${OPKG}
+DIR can be determined at the LibreOffice download site or from inspecting the tarfile (tar -t): it occurs between 'libreoffice' and 'DEBS' in the installation directory path.  
 
-RUN mkdir -p /usr/local/share/libreoffice \
- && wget -qO- ${OURL} | tar xvz -C /usr/local/share/libreoffice \
- && dpkg -i /usr/local/share/libreoffice/${ODIR}/DEBS/*.deb \
- && rm -R /usr/local/share/libreoffice/${ODIR} 
+For the development Docker source, LibreOffice 5.4.4-2 for Debian 9 is available from the pkgnginx download site:  
 
+    http://pkgnginx/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
 
-Change the comment character as shown below for the development Dockerfile script:
+which resolves to the following fields:   
 
-#ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
-ENV OHOST=http://pkgnginx
+    HOST: http://pkgnginx
+    PKG:  (same as above)
+    DIR:  (same as above)  
 
+This is a segment of the source Dockerfile script:  
 
-References:
+    ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
+    #ENV OHOST=http://pkgnginx
 
-Docker Docs:
+    ENV OPKG=LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz
+    ENV ODIR=LibreOffice_5.4.4.2_Linux_x86-64_deb
+
+    ENV OURL=${OHOST}/${OPKG}
+
+    RUN mkdir -p /usr/local/share/libreoffice \
+     && wget -qO- ${OURL} | tar xvz -C /usr/local/share/libreoffice \
+     && dpkg -i /usr/local/share/libreoffice/${ODIR}/DEBS/*.deb \
+     && rm -R /usr/local/share/libreoffice/${ODIR} 
+
+Change the comment character as shown below for the development Dockerfile script:  
+
+    #ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
+    ENV OHOST=http://pkgnginx
+
+____
+
+### References: ###  
+
+#### Docker Docs: ####
 
 Work with network commands;
 Manage data in Docker;
