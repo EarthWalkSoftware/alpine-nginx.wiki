@@ -161,11 +161,11 @@ The **NGINX** server has a very small footprint, less than 18 MB, loads quickly,
 
 #### A sample plug-in ####  
 
-We will develop a method of including _pkgcache_ in a real project.  
+We will develop a method of deploying _pkgcache_ in a real project.  
 
-During the Docker build of the earthwalksoftware/debian-libreoffice, it is necessary to download a rather large tarball from the Libre Office download site.  One of the requirements of the debian-libreoffice project is to download the file directly from the Libre Office servers during the Docker build, so this file must be re-loaded for each test of the build.  
+During the Docker build of the _earthwalksoftware/debian-libreoffice_, it is necessary to download a rather large tarball from the _Libre Office_ download site.  One of the requirements of the _debian-libreoffice_ project is to download the file directly from the _Libre Office_ servers during the Docker build, so this file must be re-loaded for each test of the build.  
 
-During the container development, In order to reduce the overall network load on both the Libre Office servers and the local Internet link, the file will be downloaded once to the local Docker host _pkgcache_, then built by transferring the cached-file to the Docker build process.
+During the container development, In order to reduce the overall network load on both the _Libre Office_ servers and the local Internet link, the file will be downloaded once to the local Docker host _pkgcache_, then built by transferring the cached-file to the Docker build process.
 
 ----
 
@@ -186,29 +186,29 @@ This is everything before the package name in the URL: **http://mirror.switch.ch
 We also need the name of the installation directory in the tar file.
 
 - **ODIR**  
-This is the installation directory, **LibreOffice_5.4.4.2_Linux_x86-64_deb**.  It can be determined at the _LibreOffice_ download site, or from inspecting the tarfile (tar -t): it occurs between 'libreoffice' and 'DEBS' in the installation directory path.  
+This is the installation directory, **LibreOffice_5.4.4.2_Linux_x86-64_deb**.  It can be determined at the _LibreOffice_ download site, or from inspecting the tar file (tar -t): it occurs between **libreoffice** and **DEBS** in the installation directory path.  
 
-____
-
-In the **released** Docker image source, the "plug-in" is disabled, and the needed resource will download directly from the original source site _during_ the build.  
+In the **released** Docker image source, the "plug-in" is disabled, and the needed resource will download directly from the original source site _during_ the build, using the settings determined above.  
 
 In the **development** Dockerfile, the "plug-in" is enabled, and the needed resource will download from the _pkgcache_.  In this case, the url is **http://pkgnginx/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz**, and the breakdown of the URL is the same as above, except for the **OHOST** setting:  
 
 - **OPKG**  
-**LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz**.  
+**LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz**  
 
 - **OHOST**  
-**http://pkgnginx**.  
+**http://pkgnginx**  
 
 - **ODIR**  
-**LibreOffice_5.4.4.2_Linux_x86-64_deb**.  
+**LibreOffice_5.4.4.2_Linux_x86-64_deb**  
 
 ____
 
-This is a segment of the source Dockerfile script:  
+#### Sample Segment ####  
+
+This is a segment of the **released** Docker image source script for _earthwalksoftware/debian-libreoffice_:  
 
     ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
-    #ENV OHOST=http://pkgnginx:8100
+    #ENV OHOST=http://pkgnginx
 
     ENV OPKG=LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz
     ENV ODIR=LibreOffice_5.4.4.2_Linux_x86-64_deb
@@ -220,8 +220,12 @@ This is a segment of the source Dockerfile script:
      && dpkg -i /usr/local/share/libreoffice/${ODIR}/DEBS/*.deb \
      && rm -R /usr/local/share/libreoffice/${ODIR} 
 
-Change the comment character as shown below for the development Dockerfile script:  
+Change the comment character as shown below for the **development** Dockerfile script:  
 
     #ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
     ENV OHOST=http://pkgnginx
 
+----
+
+Copyright (c) 2018. EarthWalk Software.
+Jay Wheeler
