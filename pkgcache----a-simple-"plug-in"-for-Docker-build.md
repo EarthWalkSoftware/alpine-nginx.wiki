@@ -89,13 +89,13 @@ Now it gets easier.
 ----
 
 ### Get the docker images ###
-Pull down the **earthwalksoftware/alpine-nginx** image from docker and re-tag it for a shorter name:  
+Pull down the **earthwalksoftware/alpine-nginx** image from docker and re-tag it with a shorter name:  
 
     docker pull earthwalksoftware/alpine-nginx:latest
     docker tag earthwalksoftware/alpine-nginx:latest alpine-nginx:latest
     docker rmi earthwalksoftware/alpine-nginx:latest  
 
-Also, pull down the **nimmis/alpine-micro:3.7** image from docker and re-tag it for a shorter name:  
+Also, pull down the **nimmis/alpine-micro:3.7** image from docker and re-tag it with a shorter name:  
 
     docker pull nimmis/alpine-micro:3.7
     docker tag nimmis/alpine-micro:3.7 alpine-micro:latest
