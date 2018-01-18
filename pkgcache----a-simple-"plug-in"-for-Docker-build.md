@@ -1,12 +1,34 @@
 
+## pkgcache - a simple "plug in" for Docker build ##
+
+----
+
+In this exercise, you will create a simple _package server_ to provide an easy method for injecting non-repository packages into a Docker build process during the build utilizing an **NGINX** server container.  
+
+The goals are to become familiar with the Docker _network_ and _volume_ commands, as well as to realize the versatility of _network bridges_.  
+
+Refer to the following Docker documents:  
+
+- [Work with network commands](https://docs.docker.com/engine/userguide/networking/work-with-networks/)
+- [Manage data in Docker](https://docs.docker.com/engine/admin/volumes/)
+- [Use volumes](https://docs.docker.com/engine/admin/volumes/volumes/)
+
+----
+
+### Brief overview ###
+
+----
+
 ## Creating the pkgcache docker environment ##  
 
 #### Create a user-defined network bridge. ####  
 Enter the following command on the docker host console:  
 
-    docker network create -d bridge --internal --subnet=172.32.0.0/16 pkgnet  
+    docker network create -d bridge --subnet=172.32.0.0/16 pkgnet  
 
-This will create a new _user-defined bridge_ network on subnet 172.32.0.0 for internal use only and named _pkgnet_.  Choose an unused network ip address for the _subnet_, or the host won’t allow the network to be created (no overlaps of IP addressing with other subnets).  If isolation from external networks is not required (e.g. - serving a **LAN** instead of just to the local docker host), leave off the _internal_ flag.
+This will create a new _user-defined bridge_ network on subnet **172.32.0.0** named _pkgnet_.  Choose an unused network ip address for the _subnet_, or the host won’t allow the network to be created (no overlaps of IP addressing with other subnets).  If isolation from external networks is required, include the _internal_ flag:  
+
+    docker network create -d bridge --internal --subnet=172.32.0.0/16 pkgnet  
 
 The new network settings can be view by
 
@@ -53,7 +75,7 @@ Now that the images are loaded, they can be turned into the containers that are 
 #### Create _pkgnginx_ ####  
 
     docker run -d \
-               -p 80:80 \
+               -p 8100:80 \
                --restart unless-stopped \
                --mount source=pkgcache,target=/usr/share/nginx/html \
                --network=pkgnet \
@@ -93,7 +115,7 @@ Now, listing should show the file in the _pkgcache_ volume.
 
 One of the reasons for using _alpine-micro_ for a client is that it already has _wget_ and _curl_ installed.  So, we’ll attempt to download _boot.sh_ to the root (current) directory from _pkgnginx_:  
 
-    wget http://pkgnginx/boot.sh  
+    wget http://pkgnginx:8100/boot.sh  
 
 The requested _boot.sh_ file should now be in the current (/root) directory.  
 
@@ -103,6 +125,7 @@ The requested _boot.sh_ file should now be in the current (/root) directory.
 
 When developing Docker images for external consumption, they should be tested for compatibility with all Linux hosts running Docker, unless otherwise stated (e.g. - Only for use on Alpine Linux systems).  This means that the images need to be built and tested on multiple Linux operating systems (currently _Alpine Linux_, _CentOS_, _Debian_, _Fedora_, _Linux Mint_, _L/X/Ubuntu_), and possibly on multiple releases of each.  Obviously, downloading once to the _pkgcache_, and then downloading from the local _pkgnginx_ server is the better way to proceed.  
 
+During the development of docker images, it is sometimes necessary to include external packages in the Docker build process.  
 So, basically, we need to create a _pkgcache_ **plug-in** to use in the build of each container on a docker host.  Because of the small foot-print (_pkgnginx_ = 17.2 MB, _alpine–micro:3.7_ = 8 MB), _pkgcache_ provides an easy to setup and use solution.  
 
 For **development**, the object will be downloaded once to _pkgcache_, then built by downloading from the local _pkgnginx_ in the docker build.  
@@ -131,14 +154,14 @@ For the development Docker source, _LibreOffice 5.4.4-2_ for _Debian 9_ is avail
 
 which resolves to the following fields:   
 
-    HOST: http://pkgnginx
+    HOST: http://pkgnginx:8100
     PKG:  (same as above)
     DIR:  (same as above)  
 
 This is a segment of the source Dockerfile script:  
 
     ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
-    #ENV OHOST=http://pkgnginx
+    #ENV OHOST=http://pkgnginx:8100
 
     ENV OPKG=LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz
     ENV ODIR=LibreOffice_5.4.4.2_Linux_x86-64_deb
@@ -154,17 +177,4 @@ Change the comment character as shown below for the development Dockerfile scrip
 
     #ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
     ENV OHOST=http://pkgnginx
-
-____
-
-### References: ###  
-
-#### Docker Docs: ####
-
-Work with network commands;
-Manage data in Docker;
-Use volumes;
-
-
-
 
