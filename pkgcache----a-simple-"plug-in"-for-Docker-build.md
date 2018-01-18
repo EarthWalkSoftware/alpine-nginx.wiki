@@ -60,7 +60,7 @@ Enter the following command on the docker host console:
 
     docker network create -d bridge --internal --subnet=172.32.0.0/16 pkgnet  
 
-This will create a new _user-defined bridge_ network on subnet **172.32.0.0** named _pkgnet_.  Choose an unused network ip address for the _subnet_, or the host won’t allow the network to be created (no overlaps of IP addressing with other subnets).  If access to other networks is required (gateway), do not use the _internal_ flag:  
+This will create a new _user-defined bridge_ network on subnet **172.32.0.0** named _pkgnet_.  Choose an unused network ip address for the _subnet_, or the host won’t allow the network to be created (no overlaps of IP addressing with other subnets).  If access to other networks from this subnet is required (gateway), do not use the _internal_ flag (the gateway will default to **172.32.0.1**, if not specified):  
 
     docker network create -d bridge --subnet=172.32.0.0/16 pkgnet  
 
