@@ -169,7 +169,7 @@ During the container development, In order to reduce the overall network load on
 
 ----
 
-In the **released Docker image source**, the "plug-in" is disabled, and the needed resource will download directly from the original source site _during_ the build.  
+#### Parsing the URL ####
 
 The source for LibreOffice 5.4.4 for Debian 9 is available from the LibreOffice download site:  
 
@@ -180,21 +180,30 @@ We can break the URL up into 2 fields:
 - **OPKG**  
 This is the package name, **LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz** and appears at the end of the URL.  
 
--** OHOST**  
+- **OHOST**  
 This is everything before the package name in the URL: **http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64**  
 
-- **ODIR**
-This is the installation directory, **LibreOffice_5.4.4.2_Linux_x86-64_deb**.  It can be determined at the _LibreOffice_ download site, or from inspecting the tarfile (tar -t): it occurs between 'libreoffice' and 'DEBS' in the installation directory path.
+We also need the name of the installation directory in the tar file.
 
-For the development Docker source, _LibreOffice 5.4.4-2_ for _Debian 9_ is available from the _pkgnginx_ download site:  
+- **ODIR**  
+This is the installation directory, **LibreOffice_5.4.4.2_Linux_x86-64_deb**.  It can be determined at the _LibreOffice_ download site, or from inspecting the tarfile (tar -t): it occurs between 'libreoffice' and 'DEBS' in the installation directory path.  
 
-    http://pkgnginx/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
+____
 
-which resolves to the following fields:   
+In the **released** Docker image source, the "plug-in" is disabled, and the needed resource will download directly from the original source site _during_ the build.  
 
-    HOST: http://pkgnginx:8100
-    PKG:  (same as above)
-    DIR:  (same as above)  
+In the **development** Dockerfile, the "plug-in" is enabled, and the needed resource will download from the _pkgcache_.  In this case, the url is **http://pkgnginx/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz**, and the breakdown of the URL is the same as above, except for the **OHOST** setting:  
+
+- **OPKG**  
+**LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz**.  
+
+- **OHOST**  
+**http://pkgnginx**.  
+
+- **ODIR**  
+**LibreOffice_5.4.4.2_Linux_x86-64_deb**.  
+
+____
 
 This is a segment of the source Dockerfile script:  
 
