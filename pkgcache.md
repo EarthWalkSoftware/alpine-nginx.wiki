@@ -6,11 +6,7 @@ Enter the following command on the docker host console:
 
     docker network create -d bridge --internal --subnet=172.32.0.0/16 pkgnet  
 
-This will create a new _user-defined bridge_ network on subnet 172.32.0.0 for internal use only and named _pkgnet_.
-
-An advantage of creating a new bridge network is that the containers on this bridge network can communicate using container _names_ instead of pre-defined ip addresses.  
-
-If isolation from external networks is not required (e.g. - serving a **LAN** instead of just to the local docker host), leave off the _internal_ flag.  Choose an unused network ip address for the subnet, or the host won’t allow the network.
+This will create a new _user-defined bridge_ network on subnet 172.32.0.0 for internal use only and named _pkgnet_.  Choose an unused network ip address for the _subnet_, or the host won’t allow the network to be created (no overlaps of IP addressing with other subnets).  If isolation from external networks is not required (e.g. - serving a **LAN** instead of just to the local docker host), leave off the _internal_ flag.
 
 The new network settings can be view by
 
@@ -105,11 +101,11 @@ The requested _boot.sh_ file should now be in the current (/root) directory.
 
 ### A real-life example. ###  
 
-When developing Docker images for external consumption, they should be tested for compatibility with docker images for use on any Linux host running Docker, unless otherwise spefified.  This means that the images need to be built and tested on multiple Linux operating systems (currently _Alpine Linux_, _CentOS_, _Debian_, _Fedora_, _Linux Mint_, _L/X/Ubuntu_), and possibly on multiple releases of each.  Obviously, downloading once to the _pkgcache_, and then downloading from the local _pkgnginx_ server is the better way to proceed.  
+When developing Docker images for external consumption, they should be tested for compatibility with all Linux hosts running Docker, unless otherwise stated (e.g. - Only for use on Alpine Linux systems).  This means that the images need to be built and tested on multiple Linux operating systems (currently _Alpine Linux_, _CentOS_, _Debian_, _Fedora_, _Linux Mint_, _L/X/Ubuntu_), and possibly on multiple releases of each.  Obviously, downloading once to the _pkgcache_, and then downloading from the local _pkgnginx_ server is the better way to proceed.  
 
-So, basically, we need to create a _pkgcache_ **plug-in** to use in the build of each container on a docker host.  Because of the small foot-print (_pkgnginx_ = 17.2 MB, _alpine–micro:3.7_ = 8MB), _pkgcache_ provides an easy to setup and use solution.  
+So, basically, we need to create a _pkgcache_ **plug-in** to use in the build of each container on a docker host.  Because of the small foot-print (_pkgnginx_ = 17.2 MB, _alpine–micro:3.7_ = 8 MB), _pkgcache_ provides an easy to setup and use solution.  
 
-For **development**, the object will be downloaded once to _pkgcache_, then build by downloading from the local _pkgnginx_ in the docker build.  
+For **development**, the object will be downloaded once to _pkgcache_, then built by downloading from the local _pkgnginx_ in the docker build.  
 
 In the **released docker image source**, the object will download directly from the original source site _during_ the build.  
 
@@ -127,9 +123,9 @@ which resolves to the following fields:
     PKG:  LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz
     DIR:  LibreOffice_5.4.4.2_Linux_x86-64_deb  
 
-DIR can be determined at the LibreOffice download site or from inspecting the tarfile (tar -t): it occurs between 'libreoffice' and 'DEBS' in the installation directory path.  
+**DIR** can be determined at the LibreOffice download site or from inspecting the tarfile (tar -t): it occurs between 'libreoffice' and 'DEBS' in the installation directory path.  
 
-For the development Docker source, LibreOffice 5.4.4-2 for Debian 9 is available from the pkgnginx download site:  
+For the development Docker source, _LibreOffice 5.4.4-2_ for _Debian 9_ is available from the _pkgnginx_ download site:  
 
     http://pkgnginx/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
 
