@@ -22,7 +22,7 @@ And to the following Docker Hub image descriptions:
 ----
 
 ### Brief overview ###
-Sometimes externally available files (e.g. tar, tgz, zip) are required to complete a Docker build process.  The task is to create a method, using only existing Docker containers and Docker resources, to add files to a file-cache and retrieve files from the file-cache into a running Docker build process.  This method will be able to run on all versions of Docker hosts, although additional setup may be required on SELinux, AppArmor and other "secure" Linux distributions.  
+Sometimes externally available files (e.g. tar, tgz, zip) are required to complete a Docker build process.  The task is to create a method, using only existing Docker containers and Docker resources, to add files to a file-cache and retrieve files from the file-cache into a running Docker build process.  
 
 The following components will be used:  
 
@@ -54,11 +54,11 @@ This exercise consists of the following steps:
 #### Create a user-defined network bridge. ####  
 Enter the following command on the docker host console:  
 
-    docker network create -d bridge --subnet=172.32.0.0/16 pkgnet  
-
-This will create a new _user-defined bridge_ network on subnet **172.32.0.0** named _pkgnet_.  Choose an unused network ip address for the _subnet_, or the host won’t allow the network to be created (no overlaps of IP addressing with other subnets).  If isolation from external networks is required, include the _internal_ flag:  
-
     docker network create -d bridge --internal --subnet=172.32.0.0/16 pkgnet  
+
+This will create a new _user-defined bridge_ network on subnet **172.32.0.0** named _pkgnet_.  Choose an unused network ip address for the _subnet_, or the host won’t allow the network to be created (no overlaps of IP addressing with other subnets).  If access to other networks is required (gateway), do not use the _internal_ flag:  
+
+    docker network create -d bridge --subnet=172.32.0.0/16 pkgnet  
 
 The new network settings can be viewed by
 
@@ -85,16 +85,16 @@ Now it gets easier.
 ----
 
 ### Get the docker images ###
-Pull down the **earthwalksoftware/alpine-nginx** image from docker and re-tag it for a smaller name:  
+Pull down the **earthwalksoftware/alpine-nginx** image from docker and re-tag it for a shorter name:  
 
     docker pull earthwalksoftware/alpine-nginx:latest
     docker tag earthwalksoftware/alpine-nginx:latest alpine-nginx:latest
     docker rmi earthwalksoftware/alpine-nginx:latest  
 
-Also, pull down the **nimmis/alpine-micro:3.7** image from docker and re-tag:  
+Also, pull down the **nimmis/alpine-micro:3.7** image from docker and re-tag it for a shorter name:  
 
     docker pull nimmis/alpine-micro:3.7
-    docker tag nimmis/alpine-micro:3.7 alpine-micro:3.7
+    docker tag nimmis/alpine-micro:3.7 alpine-micro:latest
     docker rmi nimmis/alpine-micro:3.7  
 
 ----
@@ -116,7 +116,7 @@ Checking the docker run schedule should show a running **alpine-nginx** named _p
 
     docker ps -a  
 
-The newly created _pkgcache_ docker volume is mounted on the html directory in _nginx_, at _/usr/share/nginx/html_, allowing information stored in **/pkgcache** to be served instead of whatever is in the default html directory.  
+The newly created _pkgcache_ docker volume is mounted on the html directory in _pkgnginx_, at _/usr/share/nginx/html_, allowing information stored in **/pkgcache** to be served instead of whatever is in the default html directory.  
 
 #### Create a _pkgcache_ client ####  
 Now, create an **alpine-micro** container with access to _pkgcache_ and the internet via _wget_ or _curl_:  
@@ -153,18 +153,21 @@ The requested _boot.sh_ file should now be in the current (/root) directory.
 
 ### A real-life example. ###  
 
-When developing Docker images for external consumption, they should be tested for compatibility with all Linux hosts running Docker, unless otherwise stated (e.g. - Only for use on Alpine Linux systems).  This means that the images need to be built and tested on multiple Linux operating systems (currently _Alpine Linux_, _CentOS_, _Debian_, _Fedora_, _Linux Mint_, _L/X/Ubuntu_), and possibly on multiple releases of each.  Obviously, downloading once to the _pkgcache_, and then downloading from the local _pkgnginx_ server is the better way to proceed.  
+We can use the basic cache system that was just created to provide a cached-file "plug-in" to a Dockerfile to make it possible to pull a file into the running Docker build process by utilizing an http server and Docker volumes.  This is more elegant than downloading the file and adding it to the Docker container source before building it, and it is more maintainable than a manual solution.  
 
-During the development of docker images, it is sometimes necessary to include external packages in the Docker build process.  
-So, basically, we need to create a _pkgcache_ **plug-in** to use in the build of each container on a docker host.  Because of the small foot-print (_pkgnginx_ = 17.2 MB, _alpine–micro:3.7_ = 8 MB), _pkgcache_ provides an easy to setup and use solution.  
-
-For **development**, the object will be downloaded once to _pkgcache_, then built by downloading from the local _pkgnginx_ in the docker build.  
-
-In the **released docker image source**, the object will download directly from the original source site _during_ the build.  
+The **NGINX** server has a very small footprint, less than 18 MB, loads quickly, and is perfect for embedded services such as the _pkgnginx "plug-in" cache server_.  It can be downloaded, built and run very quickly and automatically removed by terminating the _pkgnginx_ server.  And, it can all be done from a simple script.
 
 ----  
 
 #### A sample plug-in ####  
+
+We will develop a method of including _pkgcache_ in a real project.  
+
+During the Docker build of the earthwalksoftware/debian-libreoffice, it is necessary to download a rather large tarball from the Libre Office download site.  One of the requirements of the debian-libreoffice project is to download the file directly from the Libre Office servers during the Docker build, so this file must be re-loaded for each test of the build.  
+
+During the container development, In order to reduce the overall network load on both the Libre Office servers and the local Internet link, the file will be downloaded once to the local Docker host _pkgcache_, then built by transferring the cached-file to the Docker build process.
+
+In the **released Docker image source**, the "plug-in" is disabled, and the needed resource will download directly from the original source site _during_ the build.  
 
 For the released Docker source, LibreOffice 5.4.4-2 for Debian 9 is available from the LibreOffice download site:  
 
