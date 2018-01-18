@@ -106,6 +106,22 @@ Also, pull down the **nimmis/alpine-micro:3.7** image from docker and re-tag it 
 ### Create containers from the images ###  
 Now that the images are loaded, they can be turned into the containers that are required.  
 
+#### Create a _pkgcache_ client ####  
+Now, create an **alpine-micro** container with access to _pkgcache_ and the internet via _wget_ or _curl_:  
+
+    docker run -it \
+               --rm \
+               --mount source=pkgcache,target=/pkgcache \
+               --network=pkgnet \
+               --name=pkgcli \
+           alpine-micro:3.7 /bin/ash  
+
+When the **#** prompt appears, you are connected to _pkgcache_ (the name given to **alpine-micro**) as _root_ and should be able to access the _pkgcache_ volume:  
+
+    ls /pkgcache  
+
+Since this is the first access to the _pkgcache_, the cache should be empty.  
+
 #### Create _pkgnginx_ ####  
 
     docker run -d \
@@ -121,22 +137,6 @@ Checking the docker run schedule should show a running **alpine-nginx** named _p
     docker ps -a  
 
 The newly created _pkgcache_ docker volume is mounted on the html directory in _pkgnginx_, at _/usr/share/nginx/html_, allowing information stored in **/pkgcache** to be served instead of whatever is in the default html directory.  
-
-#### Create a _pkgcache_ client ####  
-Now, create an **alpine-micro** container with access to _pkgcache_ and the internet via _wget_ or _curl_:  
-
-    docker run --name=pkgcache \
-               --rm \
-               --mount source=pkgcache,target=/pkgcache \
-               --network=pkgnet \
-               -it \
-           alpine-micro:3.7 /bin/ash  
-
-When the **#** prompt appears, you are connected to _pkgnginx_ (the name given to **alpine-micro**) as root and should be able to access the _pkgcache_ volume:  
-
-    ls /pkgcache  
-
-Since this is the first access to the _pkgcache_, the cache should show 2 html files, originally in the _pkgnginx_ html directory.  
 
 ____  
 
