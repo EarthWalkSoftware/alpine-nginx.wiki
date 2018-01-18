@@ -5,7 +5,11 @@
 
 In this exercise, you will create a simple _package server_ to provide an easy method for injecting non-repository packages into a Docker build process during the build utilizing an **NGINX** server container.  
 
-The goals are to become familiar with the Docker _network_ and _volume_ commands, as well as to realize the versatility of _network bridges_.  
+----
+
+#### Goals ####
+
+The goals of this exercise are to become familiar with the Docker _network_ and _volume_ commands, as well as to realize the versatility of _network bridges_.  
 
 Refer to the following Docker documents:  
 
@@ -141,21 +145,21 @@ Copy a file to the _pkgcache_.
 
     cp /boot.sh /pkgcache  
 
-Now, listing should show the file in the _pkgcache_ volume.  
+A listing will show the file in the _pkgcache_ volume.  
 
-One of the reasons for using _alpine-micro_ for a client is that it already has _wget_ and _curl_ installed.  So, we’ll attempt to download _boot.sh_ to the root (current) directory from _pkgnginx_:  
+Using _alpine-micro_ for a client, we’ll attempt to download _boot.sh_ to the _root_ (current) directory from _pkgnginx_:  
 
     wget http://pkgnginx:8100/boot.sh  
 
-The requested _boot.sh_ file should now be in the current (/root) directory.  
+The requested _boot.sh_ file should now be in the current (_/root_) directory.  
 
 ----  
 
 ### A real-life example. ###  
 
-We can use the basic cache system that was just created to provide a cached-file "plug-in" to a Dockerfile to make it possible to pull a file into the running Docker build process by utilizing an http server and Docker volumes.  This is more elegant than downloading the file and adding it to the Docker container source before building it, and it is more maintainable than a manual solution.  
+We can use the basic cache system that was just created to provide a cached-file "plug-in" to a Dockerfile to make it possible to pull a file into the running Docker build process by utilizing an **http** server and Docker volumes.  This is more elegant than downloading the file and adding it to the Docker container source before building it, and it is more maintainable than a manual solution.  
 
-The **NGINX** server has a very small footprint, less than 18 MB, loads quickly, and is perfect for embedded services such as the _pkgnginx "plug-in" cache server_.  It can be downloaded, built and run very quickly and automatically removed by terminating the _pkgnginx_ server.  And, it can all be done from a simple script.
+The **NGINX** server has a very small footprint, less than 18 MB, loads quickly, and is perfect for embedded services such as the _pkgcache_ "plug-in" cache server.  It can be downloaded, built and run very quickly and automatically removed by terminating the _pkgnginx_ server.  And, it can all be done from a simple script.
 
 ----  
 
@@ -171,7 +175,7 @@ During the container development, In order to reduce the overall network load on
 
 #### Parsing the URL ####
 
-The source for LibreOffice 5.4.4 for Debian 9 is available from the LibreOffice download site:  
+The source for LibreOffice 5.4.4 for Debian 9 is available from the _Libre Office_ download site:  
 
 http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
 
@@ -211,7 +215,7 @@ This is a segment of the **released** Docker image source script for _earthwalks
     #ENV OHOST=http://pkgnginx
 
     ENV OPKG=LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz
-    ENV ODIR=LibreOffice_5.4.4.2_Linux_x86-64_deb
+    ENV ODIR=LibreOffice_5.4.4_Linux_x86-64_deb
 
     ENV OURL=${OHOST}/${OPKG}
 
@@ -224,6 +228,10 @@ Change the comment character as shown below for the **development** Dockerfile s
 
     #ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
     ENV OHOST=http://pkgnginx
+
+----
+
+
 
 ----
 
