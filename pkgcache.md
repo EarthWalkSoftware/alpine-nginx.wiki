@@ -75,7 +75,12 @@ The server can only be accessed on the _pkgnet_ network, isolating the internal 
 #### Create a _pkgcache_ client ####  
 Now, create an **alpine-micro** container with access to _pkgcache_ and the internet via _wget_ or _curl_:  
 
-    docker run --name=pkgcache --rm --mount source=pkgcache,target=/pkgcache  --network=pkgnet -it alpine-micro:3.7 /bin/ash  
+    docker run --name=pkgcache \
+               --rm \
+               --mount source=pkgcache,target=/pkgcache \
+               --network=pkgnet \
+               -it \
+           alpine-micro:3.7 /bin/ash  
 
 When the **#** prompt appears, you are connected to _pkgcache_ (the name given to **alpine-micro**) as root and should be able to access the _pkgcache_ volume:  
 
