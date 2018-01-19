@@ -30,7 +30,7 @@ Additional reading:
 ----
 
 ### Brief overview ###
-Sometimes externally available files (e.g. tar, tgz, zip) are required to complete a Docker build process.  The task is to create a method, using only existing Docker containers and Docker resources, to add files to a file-cache and retrieve files from the file-cache into a running Docker build process.  
+Sometimes externally available files (e.g. tar, tgz, zip) are required to complete a Docker build process.  The task is to create a method, using only existing Docker containers and Docker resources, to add files to a file-cache and retrieve files from the file-cache by the running Docker build process.  
 
 The following components will be used:  
 
