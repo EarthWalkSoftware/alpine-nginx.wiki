@@ -245,5 +245,9 @@ Change the comment character as shown below for the **development** Dockerfile s
 
 ----
 
+    wget http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz -O  /pkgcache/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
+
+____
+
 Copyright (c) 2018. EarthWalk Software.
 Jay Wheeler
