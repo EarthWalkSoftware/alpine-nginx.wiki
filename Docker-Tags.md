@@ -2,7 +2,7 @@
 
 ----
 
-The following table shows the relationship between the current **Tag** name, **Alpine Linux** version and **NGINX** mainline version:
+The following table shows the relationship between the current **Tag** name, **Alpine Linux** version and **NGINX** mainline version:  
 
 <table>
   <thead>
@@ -34,4 +34,6 @@ The following table shows the relationship between the current **Tag** name, **A
       <td>1.13.7</td>
     </tr>
   </tbody>
-</table>
+</table>  
+
+**NOTE**:  The **Master** branch is the source for the Docker **edge** tag.
