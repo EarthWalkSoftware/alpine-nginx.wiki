@@ -227,23 +227,21 @@ This is a segment of the **released** Docker image source script for _earthwalks
 Change the comment character as shown below for the **development** Dockerfile script:  
 
     #ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
-    ENV OHOST=http://pkgnginx
+    ENV OHOST=http://pkgnginx  
 
-----
+----  
 
-Steps to perform
+#### Steps to perform ####  
 
-1. Install and start the _ pkgcache_ components, above;
-2. Download the _ Libre Office _ package directly to _ /pkgcache _:
+1. Install and start the _pkgcache_ components, above;  
+2. Download the _Libre Office_ package directly to _/pkgcache_:  
 
-    wget  http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz -O  /pkgcache/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
+    wget http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz -O  /pkgcache/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
 
-3. Exit _ pkgcli _ and start pkgngix, if it is not currently running.
-4. Setup the Dockerfile to build the **development** version;
-5. Run the Docker build.
-6. (optional) Stop and remove _ pkgngix _.
-
-
+3. Exit _ pkgcli _ and start pkgngix, if it is not currently running.  
+4. Setup the Dockerfile to build the **development** version;  
+5. Run the Docker build.  
+6. (optional) Stop and remove _pkgngix_.  
 
 ----
 
