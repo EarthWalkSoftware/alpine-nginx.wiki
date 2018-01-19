@@ -53,7 +53,7 @@ This exercise consists of the following steps:
 4. Create the **pkgnginx** container;
 5. Create the **pkgcli** container from _alpine-micro:3.6_;
 6. Run tests;
-7. A sample plug-in.
+7. A real-life example.
 
 ----
 
