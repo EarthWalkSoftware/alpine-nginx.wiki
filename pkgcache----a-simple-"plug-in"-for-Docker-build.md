@@ -251,7 +251,3 @@ ____
 5. Run the Docker build.  
 6. (optional) Stop and remove _pkgnginx_.  
 
-____
-
-Copyright (c) 2018. EarthWalk Software.
-Jay Wheeler
