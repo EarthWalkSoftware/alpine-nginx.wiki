@@ -78,7 +78,9 @@ A copy of the License is available inside the running container as a text file i
 
 ---- 
 
-## TAGS
+### Docker and GitHub Tags 
+
+The relationship between Docker Tags, Alpine Linux version, and NGINX version are illustrated in the following table:  
 
 <table>
   <thead>
@@ -89,11 +91,6 @@ A copy of the License is available inside the running container as a text file i
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td>master</td>
-      <td>edge</td>
-      <td>1.13.8</td>
-    </tr>
     <tr>
       <td>edge</td>
       <td>edge</td>
@@ -110,4 +107,6 @@ A copy of the License is available inside the running container as a text file i
       <td>1.13.8</td>
     </tr>
   </tbody>
-</table>
+</table>  
+
+**NOTE**:  The **Master** branch is the source for the Docker **edge** tag.
