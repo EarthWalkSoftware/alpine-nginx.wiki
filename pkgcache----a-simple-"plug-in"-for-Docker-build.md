@@ -23,6 +23,10 @@ And to the following Docker Hub image descriptions:
 - [earthwalksoftware/alpine-nginx](https://hub.docker.com/r/earthwalksoftware/alpine-nginx/)  
 - [nimmis/alpine-micro](https://hub.docker.com/r/nimmis/alpine-micro/)  
 
+Additional reading:  
+
+- [Understanding Volumes in Docker](http://container-solutions.com/understanding-volumes-docker/)  
+
 ----
 
 ### Brief overview ###
