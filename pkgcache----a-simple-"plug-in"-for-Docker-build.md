@@ -34,11 +34,11 @@ Sometimes externally available files (e.g. tar, tgz, zip) are required to comple
 
 The following components will be used:  
 
-- **pkgnet**  
-A Docker _network bridge_ for communications between the various components.  
-
 - **pkgcache**  
 A Docker _volume_ for storing (caching) and retrieving the files.  This is the file-cache.  
+
+- **pkgnet**  
+A Docker _network bridge_ for communications between the various components.  
 
 - **pkgnginx**  
 This is an un-modified _NGINX_ server image in a container providing download (read-only) access to the _pkgcache_ files.  No index is produced, and packages (files) are accessed by their full package name using **http**.  
