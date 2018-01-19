@@ -238,10 +238,10 @@ Change the comment character as shown below for the **development** Dockerfile s
 
     wget http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz -O  /pkgcache/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
 
-3. Exit _pkgcli_ and start _pkgngix_, if it is not currently running.  
+3. Exit _pkgcli_ and start _pkgnginx_, if it is not currently running.  
 4. Apply the **Sample Segment** code (above) to the Dockerfile to build the **development** version;  
 5. Run the Docker build.  
-6. (optional) Stop and remove _pkgngix_.  
+6. (optional) Stop and remove _pkgnginx_.  
 
 ----
 
