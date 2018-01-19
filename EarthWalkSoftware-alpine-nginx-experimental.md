@@ -76,37 +76,3 @@ The **EarthWalkSoftware/alpine-nginx** is controlled by the **NGINX License**, a
 
 A copy of the License is available inside the running container as a text file in the root directory: **/License**. and in the docker source.
 
----- 
-
-### Docker and GitHub Tags 
-
-The relationship between Docker Tags, Alpine Linux version, and NGINX version are illustrated in the following table:  
-
-<table>
-  <thead>
-    <tr>
-      <th>Tag</th>
-      <th>Alpine</th>
-      <th>NGINX</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>edge</td>
-      <td>edge</td>
-      <td>1.13.8</td>
-    </tr>
-    <tr>
-      <td>latest</td>
-      <td>3.7</td>
-      <td>1.13.8</td>
-    </tr>
-    <tr>
-      <td>1.0.1</td>
-      <td>3.7</td>
-      <td>1.13.8</td>
-    </tr>
-  </tbody>
-</table>  
-
-**NOTE**:  The **Master** branch is the source for the Docker **edge** tag.
