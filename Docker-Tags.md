@@ -36,4 +36,4 @@ The following table shows the relationship between the current **Tag** name, **A
   </tbody>
 </table>  
 
-**NOTE**:  The **Master** branch is the source for the Docker **edge** tag.
+**NOTE**:  The GitHub **Master** branch is the source for the Docker **edge** tag.
