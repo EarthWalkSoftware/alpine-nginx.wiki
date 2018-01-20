@@ -129,7 +129,6 @@ Since this is the first access to the _pkgcache_, the cache should be empty.
 #### Create _pkgnginx_ ####  
 
     docker run -d \
-               -p 80:80 \
                --restart unless-stopped \
                --mount source=pkgcache,target=/usr/share/nginx/html \
                --network=pkgnet \
