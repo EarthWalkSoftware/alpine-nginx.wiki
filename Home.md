@@ -12,9 +12,9 @@ The source for **earthwalksoftware/alpine-nginx** is available at [EarthWalkSoft
 
 The following **EarthWalk Software Wiki** pages are available:
 
-  - #### [Docker Tags](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/Docker-Tags)
-    + An explanation of the relationship between the Tags, Alpine Linux version and NGINX version.
   - #### [EarthWalkSoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-alpine-nginx-experimental)
     + Experimental NGINX (latest mainline) + Alpine Linux Edge
+  - #### [Docker Tags](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/Docker-Tags)
+    + An explanation of the relationship between the Tags, Alpine Linux version and NGINX version.
 
   
