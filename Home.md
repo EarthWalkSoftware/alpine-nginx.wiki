@@ -12,7 +12,7 @@ The source for **earthwalksoftware/alpine-nginx** is available at [EarthWalkSoft
 
 The following **EarthWalk Software Wiki** pages are available:
 
-  - #### [Tags](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/Docker-Tags)
+  - #### [Docker Tags](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/Docker-Tags)
     + An explanation of the relationship between the Tags, Alpine Linux version and NGINX version.
   - #### MariaDB Database Server (a MySql spin)
     + from [nimmis/alpine-mariadb](https://hub.docker.com/r/nimmis/alpine-mariadb/)
