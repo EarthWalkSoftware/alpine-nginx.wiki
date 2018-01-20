@@ -6,6 +6,8 @@ The **earthwalksoftware/alpine-nginx** docker image is based on the latest _NGIN
 
 - The source for **earthwalksoftware/alpine-nginx** is available at [EarthWalkSoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx) on [GitHub](https://github.com/).  
 
+- An explanation of the relationship between the Tags, Alpine Linux version and NGINX version is available at the earthwalksoftware/alpine-nginx wiki: [Tags](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/Docker-Tags)  
+
 ----  
 
 #### Not A Stable Branch ####  
