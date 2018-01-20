@@ -1,8 +1,6 @@
 
 ## pkgcache - a simple "plug in" for Docker build ##
 
-----
-
 In this exercise, you will create a simple _package server_ to provide an easy method for injecting non-repository packages into a Docker build process utilizing an **NGINX** server container.  
 
 ----
