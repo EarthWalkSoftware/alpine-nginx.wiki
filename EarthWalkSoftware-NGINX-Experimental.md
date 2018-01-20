@@ -22,7 +22,7 @@ The **earthwalksoftware/alpine-nginx** docker image is **NOT** an official relea
   
 - The **official release** of **NGINX** is available from [NGINX, Inc.](https://github.com/nginxinc) at  https://github.com/nginxinc/docker-nginx  
   
-- The **official build** of **NGINX** is available from [NGINX, Inc.](https://github.com/nginxinc) at [NGINX](https://hub.docker.com/_/nginx/)  
+- The **official build** of **NGINX** is available from [NGINX, Inc.](https://github.com/nginxinc) at [Docker Hub](https://hub.docker.com/_/nginx/)  
 
 ----
 
