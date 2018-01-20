@@ -4,9 +4,9 @@
 
 The **earthwalksoftware/alpine-nginx** docker image is based on the latest _NGINX_ mainline (_edge_) version in an  _Alpine Linux_ edge docker image.  
 
-The **earthwalksoftware/alpine-nginx** pre-built Docker image is available from [earthwalksoftware/alpine-nginx](https://hub.docker.com/r/earthwalksoftware/alpine-nginx/) from [EarthWalk Software](https://hub.docker.com/r/earthwalksoftware) at [Docker Hub](https://hub.docker.com).
+- The **earthwalksoftware/alpine-nginx** pre-built Docker image is available from [earthwalksoftware/alpine-nginx](https://hub.docker.com/r/earthwalksoftware/alpine-nginx/) from [EarthWalk Software](https://hub.docker.com/r/earthwalksoftware) at [Docker Hub](https://hub.docker.com).
 
-The source for **earthwalksoftware/alpine-nginx** is available from [EarthWalkSoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx) at [GitHub](https://github.com/).  
+- The source for **earthwalksoftware/alpine-nginx** is available from [EarthWalkSoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx) at [GitHub](https://github.com/).  
 
 ----
 
