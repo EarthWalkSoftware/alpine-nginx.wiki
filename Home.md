@@ -12,7 +12,7 @@ The **earthwalksoftware/alpine-nginx** docker image is based on the latest _NGIN
 
 The following **EarthWalk Software Wiki** pages are available:
 
-  - #### [EarthWalkSoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-alpine-nginx-experimental)
+  - #### [EarthWalkSoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)
     + Experimental NGINX (latest mainline) + Alpine Linux Edge
   - #### [Docker Tags](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/Docker-Tags)
     + An explanation of the relationship between the Tags, Alpine Linux version and NGINX version.
