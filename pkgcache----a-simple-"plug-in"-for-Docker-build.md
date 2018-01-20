@@ -3,7 +3,7 @@
 
 ----
 
-In this exercise, you will create a simple _package server_ to provide an easy method for injecting non-repository packages into a Docker build process during the build utilizing an **NGINX** server container.  
+In this exercise, you will create a simple _package server_ to provide an easy method for injecting non-repository packages into a Docker build process utilizing an **NGINX** server container.  
 
 ----
 
