@@ -2,7 +2,7 @@
 
 ----
 
-The following table shows the relationship between the current **Docker Tag** name, **Alpine Linux** version and **NGINX** mainline version:  
+The following table shows the relationship between the current **Docker Tag** _name_, **Alpine Linux** _version_ and **NGINX** _mainline version_:  
 
 <table>
   <thead>
