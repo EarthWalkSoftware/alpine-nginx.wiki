@@ -16,7 +16,7 @@ The following **EarthWalk Software Wiki** pages are available:
     + Experimental NGINX (latest mainline) + Alpine Linux Edge
   - #### [Docker Tags](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/Docker-Tags)
     + An explanation of the relationship between the Tags, Alpine Linux version and NGINX version.
-  - #### [EarthWalkSoftwar NGINX Experimental](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)  
+  - #### [EarthWalkSoftware NGINX Experimental](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)  
     + Based on the latest _NGINX_ mainline version (_edge_) in an  _Alpine Linux_ edge docker image.  
   - #### [pkgcache](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/pkgcache----a-simple-%22plug-in%22-for-Docker-build)  
     + A simple package server to provide an easy method for injecting non-repository packages into a Docker build process
