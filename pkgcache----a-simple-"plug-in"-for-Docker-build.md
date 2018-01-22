@@ -168,7 +168,7 @@ The requested _boot.sh_ file should now be in the current (_/root_) directory.
 
 We can use the basic cache system that was just created to provide a cached-file "plug-in" to a Dockerfile to make it possible to pull a file into the running Docker build process by utilizing an **http** server and Docker volumes.  This is more elegant than downloading the file and adding it to the Docker container source before building it, and it is more maintainable than a manual solution.  
 
-The **NGINX** server has a very small footprint, less than _18 MB_, loads quickly, and is perfect for embedded services such as the _pkgcache_ "plug-in" cache server.  It can be downloaded, built and run very quickly and automatically removed by terminating the _pkgnginx_ server.  And, it can all be done from a simple script.
+The **NGINX** server in an **alpine-micro** container has a very small footprint, less than **18 MB**, loads quickly, and is perfect for embedded services such as the _pkgcache_ "plug-in" cache server.  It can be downloaded, built and run very quickly and automatically removed by terminating the _pkgnginx_ server.  And, it can all be done from a simple script.
 
 ----  
 
