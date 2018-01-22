@@ -57,18 +57,26 @@ This exercise consists of the following steps:
 
 ## Creating the pkgcache docker environment ##  
 
-#### Create a user-defined network bridge. ####  
+#### Create a user-defined network bridge.
+(modified 2018-01-22).
+
 Enter the following command on the docker host console:  
+
+    docker network create -d bridge --subnet=172.32.0.0/16 pkgnet  
+
+This will create a new _user-defined bridge_ network on subnet **172.32.0.0** named _pkgnet_.  Choose an unused network ip address for the _subnet_, or the host won’t allow the network to be created (no overlaps of IP addressing with other subnets).  
+
+If access to other networks from this subnet is to be isoloated, use the _internal_ flag:  
 
     docker network create -d bridge --internal --subnet=172.32.0.0/16 pkgnet  
 
-This will create a new _user-defined bridge_ network on subnet **172.32.0.0** named _pkgnet_.  Choose an unused network ip address for the _subnet_, or the host won’t allow the network to be created (no overlaps of IP addressing with other subnets).  If access to other networks from this subnet is required (gateway), do not use the _internal_ flag (the gateway will default to **172.32.0.1**, if not specified):  
-
-    docker network create -d bridge --subnet=172.32.0.0/16 pkgnet  
+NOTE: The --internal flag must **NOT** be used if access to the external LAN / WAN is required for the build.  This flag will isolate the build process to the **pkgnet** network **ONLY**, so all resources must be available on the **pkgnet** network.
 
 The new network settings can be viewed by
 
     docker network inspect pkgnet
+
+____
 
 #### Create the pkgcache volume ####
 Create the _pkgcache_ volume as follows:
@@ -245,6 +253,11 @@ ____
 
 3. Exit _pkgcli_ and start _pkgnginx_, if it is not currently running.  
 4. Apply the **Sample Segment** code (above) to the Dockerfile to build the **development** version;  
-5. Run the Docker build.  
+5. Run the Docker build (for the example above):
+____  
+
+    docker build --network=pkgnet -t LibreOffice:5.4.4 .
+
+____  
 6. (optional) Stop and remove _pkgnginx_.  
 
